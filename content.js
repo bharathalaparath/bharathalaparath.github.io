@@ -24,8 +24,8 @@ var SITE = {
   /* ---------- Links. Leave a link empty ('') and its button is hidden. ---------- */
   links: {
     email: 'bharath2081@gmail.com',
-    linkedin: '',   // e.g. 'https://www.linkedin.com/in/your-profile'
-    github: '',     // e.g. 'https://github.com/your-username'
+    linkedin: 'https://www.linkedin.com/in/bharath-iyer-b2724b216/',
+    github: 'https://github.com/bharathalaparath',
     resume: 'resume/Bharath_Iyer_Resume.pdf',
     credly: 'https://www.credly.com/users/bharath-iyer.71b7f6d3/badges/credly'
   },
@@ -179,7 +179,7 @@ var SITE = {
       title: 'Certified Tester, Foundation Level (CTFL)',
       level: 'Foundation level',
       image: 'images/badges/istqb-ctfl.png',
-      url: '',
+      url: 'https://atsqa.org/certified-testers/profile/5302fb1c83944fb4bba42659b6c2d85d',
       description: 'The international foundation-level certification in software testing, awarded through the American Software Testing Qualifications Board (ASTQB). Certified September 2026, syllabus v4.0.',
       skills: []
     }

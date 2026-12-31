@@ -940,6 +940,7 @@
         $('#dDesc').textContent = b.description || '';
         $('#dLink').setAttribute('href', url || '#');
         $('#dLink').hidden = !url;
+        $('#dLink').textContent = b._claude ? 'Verify on Credly' : 'View certification profile';
         $('#dSkillsWrap').hidden = !(b.skills && b.skills.length);
         var imgBox = $('#dImg');
         imgBox.innerHTML = '';
