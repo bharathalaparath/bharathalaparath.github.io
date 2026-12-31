@@ -11,7 +11,7 @@ Goals, in order: look credible and current, be easy to update by someone who is 
 ## Tech and hard constraints
 
 - Plain static site. No framework, no bundler, no build step, no npm packages. Do not add any without asking.
-- Three kinds of files only: HTML/CSS/JS, images, one PDF.
+- Three kinds of files only: HTML/CSS/JS, images, and PDFs (the resume and the certificates).
 - All paths are relative (`images/...`, `content.js`), so the site works at the root of a user site or under a project path.
 - Works when opened from disk (`file://`) and over HTTP. Do not use `fetch()` for local files.
 - External requests allowed: Google Fonts (Bricolage Grotesque, Hanken Grotesk) and Credly badge images (`images.credly.com`). Nothing else.
@@ -28,7 +28,7 @@ README.md       Owner-facing guide (folder map, naming rules, update recipes)
 resume/         Bharath_Iyer_Resume.pdf (keep this exact file name)
 images/
   profile.jpg
-  certificates/   course and certification images
+  certificates/   certificate PDFs, one flat folder, `platform-course-name.pdf`
   projects/       project screenshots
   moments/        award and community photos
 ```
@@ -47,7 +47,7 @@ images/
 | `projects[]` | `{ type, title, face, summary, period, image, highlights[], outcome, tech[], links:[{label,url}], note }`. `type` is `'Demo project'` or `'Freelance project'` and drives the filter chips. Empty `url`, `outcome`, `period`, `note` are hidden |
 | `skills[]` | `{ id, label, title, items[] }` (`label` = filter chip, `title` = card heading) |
 | `claudeBadges[]` | `{ code, title, level, image, url, description, skills[] }`. `image` is a Credly image URL. Empty `url` falls back to `links.credly` |
-| `certs[]` | `{ platform, title, date, file, url }`. `date` is `'YYYY-MM'`, optional. Sorted newest first. Items from the last 120 days get a "New" tag. Optional `url` adds a Verify button |
+| `certs[]` | `{ platform, title, date, file, url }`. `file` is a PDF and the card opens it in a new tab. `date` is `'YYYY-MM'` or `'YYYY'`, optional. Sorted newest first. Items from the last 120 days get a "New" tag. Optional `url` adds a Verify button |
 | `moments[]` | `{ title, caption, date, file }` |
 | `awards[]` | `{ text, when }` |
 
@@ -77,7 +77,7 @@ Hero text, the "My test suite" card (5 checks), the Work accordion (7 items), Ed
 
 ## Conventions
 
-- File names: lowercase, hyphens, no spaces. Certificates `platform-course-name.jpg`, screenshots `project-name.png`, moments `event-or-award-year.jpg`. Resume name never changes.
+- File names: lowercase, hyphens, no spaces. Certificates `platform-course-name.pdf`, screenshots `project-name.png`, moments `event-or-award-year.jpg`. Resume name never changes.
 - Images under about 300 KB. Add `width`/`height` on `<img>` where known.
 - Commit messages start with a verb: "Add Udemy certificate: Java Best Practices", "Update project summary", "Fix broken link".
 - Keep `index.html` JS in the existing style (ES5-compatible, no modules, one IIFE, DOM built with the `h()` helper using `textContent`, never `innerHTML` with content from `SITE`).

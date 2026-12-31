@@ -15,15 +15,15 @@ YOUR-USERNAME.github.io/
 │   └── Bharath_Iyer_Resume.pdf
 └── images/
     ├── profile.jpg
-    ├── certificates/   Course and certification images
+    ├── certificates/   Certificate PDFs (one flat folder)
     ├── projects/       Project screenshots
     └── moments/        Award and community photos
 ```
 
 ## Naming rules
 
-- Lowercase, words joined with hyphens, no spaces. Example: `udemy-java-best-practices.jpg`
-- Certificates: `platform-course-name.jpg`
+- Lowercase, words joined with hyphens, no spaces. Example: `udemy-java-best-practices.pdf`
+- Certificates (PDF): `platform-course-name.pdf`, for example `anthropic-claude-101.pdf`
 - Project screenshots: `project-name.png`
 - Moments: `event-or-award-year.jpg`
 - Keep the resume file name the same every time, so links never break. Replace the file, do not rename it.
@@ -35,8 +35,9 @@ YOUR-USERNAME.github.io/
 2. Wait a few minutes and refresh the site.
 
 New certification:
-1. Upload the image to `images/certificates/`.
-2. Copy a line in the `certs` list in `content.js`, paste it below, and change the text and date.
+1. Upload the PDF to `images/certificates/` (no sub-folders), named `platform-course-name.pdf`.
+2. Copy a line in the `certs` list in `content.js`, paste it below, and change the platform, title, date and file name.
+   The date can be `'2026-05'` or just `'2026'`. On the site, clicking the card opens the PDF in a new tab.
 
 New project: copy a block in the `projects` list and change the text.
 New skill: add it to a list in `skills`.

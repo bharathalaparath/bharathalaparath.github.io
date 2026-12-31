@@ -152,7 +152,7 @@ var SITE = {
       title: 'Claude Certified Developer: Foundations',
       level: 'Foundations level',
       image: 'https://images.credly.com/images/f101c6ac-8a2d-4220-b381-70e3e6c364e3/blob',
-      url: '',
+      url: 'https://www.credly.com/badges/5255fede-f001-4b1a-bf08-25312036ebc1',
       description: 'For developers: building, integrating, and shipping production applications and agents with the Claude API, Claude Code, custom tools, and MCP servers.',
       skills: ['Agent development', 'Application Security', 'Claude API integration', 'Context engineering', 'Eval and debugging', 'MCP Server Development', 'Model Optimization', 'Prompt Engineering']
     },
@@ -169,19 +169,32 @@ var SITE = {
 
 
   /* ---------- Courses and certificates ----------
-     date: 'YYYY-MM' (optional). The newest items show first, and anything from the
-           last 3 months gets a small "New" tag automatically.
-     url:  optional public verification link. It adds a "Verify" button. */
+     file: the certificate PDF. Clicking a card opens it in a new tab.
+     date: 'YYYY-MM' or just 'YYYY' (optional). The newest items show first, and anything
+           from the last 4 months gets a small "New" tag automatically.
+     url:  optional public verification link. Clicking a card opens it if there is no file. */
   certs: [
-    { platform: 'Udemy', title: 'AI for Beginners', date: '', file: 'images/certificates/udemy-ai-for-beginners.jpg', url: '' },
-    { platform: 'Udemy', title: 'SAP for Beginners', date: '', file: 'images/certificates/udemy-sap-for-beginners.jpg', url: '' },
-    { platform: 'Udemy', title: 'UX and Design Thinking', date: '', file: 'images/certificates/udemy-ux-design-thinking.jpg', url: '' },
-    { platform: 'Udemy', title: 'Java Best Practices', date: '', file: 'images/certificates/udemy-java-best-practices.jpg', url: '' },
-    { platform: 'LinkedIn Learning', title: 'Agile Foundations', date: '', file: 'images/certificates/linkedin-agile-foundations.jpg', url: '' },
-    // Add a new course by copying a line above and pasting it here:
-    { platform: 'Anthropic Academy', title: 'AI Fluency: Framework and Foundations', date: '', file: 'images/certificates/anthropic-ai-fluency.jpg', url: '' },
-    { platform: 'Anthropic Academy', title: 'Claude Code', date: '', file: 'images/certificates/anthropic-claude-code.jpg', url: '' },
-    { platform: 'ISTQB', title: 'Certified Tester, Foundation Level', date: '', file: 'images/certificates/istqb-foundation.jpg', url: '' }
+    { platform: 'Anthropic', title: 'Claude Certified Developer: Foundations', date: '2026-12', file: 'images/certificates/anthropic-claude-certified-developer-foundations.pdf', url: '' },
+    { platform: 'ISTQB', title: 'Certified Tester, Foundation Level (CTFL)', date: '2026-09', file: 'images/certificates/istqb-ctfl-certificate.pdf', url: '' },
+    { platform: 'Anthropic', title: 'Claude Certified Architect: Professional', date: '2026', file: 'images/certificates/anthropic-claude-certified-architect-professional.pdf', url: '' },
+    { platform: 'Anthropic', title: 'Claude Certified Architect: Foundations', date: '2026', file: 'images/certificates/anthropic-claude-certified-architect-foundations.pdf', url: '' },
+    { platform: 'Anthropic', title: 'Claude Certified Associate: Foundations', date: '2026', file: 'images/certificates/anthropic-claude-certified-associate-foundations.pdf', url: '' },
+    { platform: 'Anthropic Academy', title: 'AI Fluency: Framework and Foundations', date: '2026', file: 'images/certificates/anthropic-ai-fluency.pdf', url: '' },
+    { platform: 'Anthropic Academy', title: 'Claude 101', date: '2026', file: 'images/certificates/anthropic-claude-101.pdf', url: '' },
+    { platform: 'Anthropic Academy', title: 'Claude Code in Action', date: '2026', file: 'images/certificates/anthropic-claude-code-in-action.pdf', url: '' },
+    { platform: 'Anthropic Academy', title: 'Introduction to Claude Cowork', date: '2026', file: 'images/certificates/anthropic-introduction-to-claude-cowork.pdf', url: '' },
+    { platform: 'Udemy', title: 'ISTQB Foundation course', date: '2026', file: 'images/certificates/udemy-istqb-foundation-course.pdf', url: '' },
+    { platform: 'Udemy', title: 'ChatGPT for Marketing, Content, Social Media, and PR', date: '2026', file: 'images/certificates/udemy-chatgpt-for-marketing-content-social-media-pr.pdf', url: '' },
+    { platform: 'Udemy', title: 'Java Best Practices', date: '2026', file: 'images/certificates/udemy-java-best-practices.pdf', url: '' },
+    { platform: 'LinkedIn Learning', title: 'Agile Foundations', date: '2025-05', file: 'images/certificates/linkedin-agile-foundations.pdf', url: '' },
+    { platform: 'LinkedIn Learning', title: 'Advanced Prompt Engineering Techniques', date: '2025', file: 'images/certificates/linkedin-advanced-prompt-engineering-techniques.pdf', url: '' },
+    { platform: 'LinkedIn Learning', title: 'Agentic AI: Building Data-First AI Agents', date: '2025', file: 'images/certificates/linkedin-agentic-ai-building-data-first-ai-agents.pdf', url: '' },
+    { platform: 'Udemy', title: 'Generative AI for Beginners', date: '2025', file: 'images/certificates/udemy-generative-ai-for-beginners.pdf', url: '' },
+    { platform: 'Udemy', title: 'Agentic AI for Beginners', date: '2025', file: 'images/certificates/udemy-agentic-ai-for-beginners.pdf', url: '' },
+    { platform: 'Udemy', title: 'Retrieval-Augmented Generation (RAG)', date: '2025', file: 'images/certificates/udemy-retrieval-augmented-generation-rag.pdf', url: '' },
+    { platform: 'Udemy', title: 'SAP for Beginners', date: '2024', file: 'images/certificates/udemy-sap-for-beginners.pdf', url: '' },
+    { platform: 'Udemy', title: 'ITIL 4', date: '2023', file: 'images/certificates/udemy-itil-4.pdf', url: '' },
+    { platform: 'Udemy', title: 'UX and Design Thinking', date: '2023', file: 'images/certificates/udemy-ux-design-thinking.pdf', url: '' }
   ],
 
 
