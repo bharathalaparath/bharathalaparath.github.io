@@ -580,9 +580,9 @@
       <p class="lead">Certifications I have earned, and the courses I keep taking. Select any card to look closer.</p>
 
       <div class="block">
-        <h3>Claude certifications</h3>
+        <h3>Certifications</h3>
         <div class="badge-grid" id="badges"></div>
-        <p class="note">Badges load straight from Credly. <a data-link="credly" href="#" target="_blank" rel="noopener">See my full Credly profile</a> for issue dates and current status.</p>
+        <p class="note">Claude badges load straight from Credly. <a data-link="credly" href="#" target="_blank" rel="noopener">See my full Credly profile</a> for issue dates and current status.</p>
       </div>
 
       <div class="block">
@@ -671,8 +671,10 @@
         <p id="dDesc"></p>
       </div>
     </div>
-    <p class="d-skills-title">Skills it covers</p>
-    <ul class="tags" id="dSkills"></ul>
+    <div id="dSkillsWrap">
+      <p class="d-skills-title">Skills it covers</p>
+      <ul class="tags" id="dSkills"></ul>
+    </div>
     <div class="d-actions">
       <a class="btn primary" id="dLink" href="#" target="_blank" rel="noopener">Verify on Credly</a>
       <button class="btn ghost" id="dClose" type="button">Close</button>
@@ -905,14 +907,19 @@
   /* ---------- Claude badges ---------- */
   (function () {
     var list = SITE.claudeBadges || [];
+    // Claude badges first, then any other badges (such as ISTQB). Only Claude badges feed the hero tile.
+    var all = list.map(function (b) { b.issuer = b.issuer || 'Anthropic'; b._claude = true; return b; })
+                  .concat(SITE.otherBadges || []);
     var box = $('#badges'), mini = $('#miniBadges'), dlg = $('#badgeDialog');
-    if (!list.length) { $('.t-badges').hidden = true; $('#badges').parentNode.hidden = true; return; }
+    if (!list.length) $('.t-badges').hidden = true;
+    if (!all.length) { $('#badges').parentNode.hidden = true; return; }
     $('#badgeCount').textContent = list.length + (list.length === 1 ? ' credential' : ' credentials') + ' from Anthropic.';
 
-    list.forEach(function (b) {
-      var url = b.url || SITE.links.credly || '#';
+    all.forEach(function (b) {
+      // Claude badges fall back to the Credly profile. Other badges have no fallback, so no verify button.
+      var url = b.url || (b._claude ? SITE.links.credly : '') || '';
       var a = h('a', 'badge');
-      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.href = url || '#'; a.target = '_blank'; a.rel = 'noopener';
       var wrap = h('span', 'badge-img');
       var img = new Image();
       img.alt = b.title + ' badge'; img.width = 160; img.height = 160; img.loading = 'lazy';
@@ -923,14 +930,17 @@
       wrap.appendChild(img);
       a.appendChild(wrap);
       a.appendChild(h('span', 'badge-name', b.title));
-      a.appendChild(h('span', 'badge-level', 'Anthropic'));
+      a.appendChild(h('span', 'badge-level', b.issuer));
       a.addEventListener('click', function (e) {
-        if (typeof dlg.showModal !== 'function') return;
+        if (typeof dlg.showModal !== 'function' && url) return;
         e.preventDefault();
+        if (typeof dlg.showModal !== 'function') return;
         $('#dTitle').textContent = b.title;
-        $('#dMeta').textContent = 'Issued by Anthropic. ' + (b.level || '') + '.';
+        $('#dMeta').textContent = 'Issued by ' + b.issuer + '. ' + (b.level || '') + '.';
         $('#dDesc').textContent = b.description || '';
-        $('#dLink').setAttribute('href', url);
+        $('#dLink').setAttribute('href', url || '#');
+        $('#dLink').hidden = !url;
+        $('#dSkillsWrap').hidden = !(b.skills && b.skills.length);
         var imgBox = $('#dImg');
         imgBox.innerHTML = '';
         imgBox.appendChild(wrap.cloneNode(true));

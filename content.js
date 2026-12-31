@@ -168,6 +168,24 @@ var SITE = {
   ],
 
 
+  /* ---------- Other badges (not from Anthropic) ----------
+     Shown after the Claude badges, in the same grid. Same fields as above, plus "issuer".
+     "image" is a file in images/badges/. "url" is optional: if empty, the card just opens
+     the details pop-up with no verify button. "skills" is optional too. */
+  otherBadges: [
+    {
+      code: 'CTFL',
+      issuer: 'ISTQB',
+      title: 'Certified Tester, Foundation Level (CTFL)',
+      level: 'Foundation level',
+      image: 'images/badges/istqb-ctfl.png',
+      url: '',
+      description: 'The international foundation-level certification in software testing, awarded through the American Software Testing Qualifications Board (ASTQB). Certified September 2026, syllabus v4.0.',
+      skills: []
+    }
+  ],
+
+
   /* ---------- Courses and certificates ----------
      file: the certificate PDF. Clicking a card opens it in a new tab.
      date: 'YYYY-MM' or just 'YYYY' (optional). The newest items show first, and anything

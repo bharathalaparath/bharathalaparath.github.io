@@ -28,6 +28,7 @@ README.md       Owner-facing guide (folder map, naming rules, update recipes)
 resume/         Bharath_Iyer_Resume.pdf (keep this exact file name)
 images/
   profile.jpg
+  badges/         badge images that are not hotlinked (ISTQB)
   certificates/   certificate PDFs, one flat folder, `platform-course-name.pdf`
   projects/       project screenshots
   moments/        award and community photos
@@ -47,6 +48,7 @@ images/
 | `projects[]` | `{ type, title, face, summary, period, image, highlights[], outcome, tech[], links:[{label,url}], note }`. `type` is `'Demo project'` or `'Freelance project'` and drives the filter chips. Empty `url`, `outcome`, `period`, `note` are hidden |
 | `skills[]` | `{ id, label, title, items[] }` (`label` = filter chip, `title` = card heading) |
 | `claudeBadges[]` | `{ code, title, level, image, url, description, skills[] }`. `image` is a Credly image URL. Empty `url` falls back to `links.credly` |
+| `otherBadges[]` | Same shape as `claudeBadges[]` plus `issuer`. `image` is a local file in `images/badges/`. Empty `url` means no verify button (no Credly fallback). Empty `skills` hides that block. Shown after the Claude badges in the same grid; only Claude badges feed the hero tile |
 | `certs[]` | `{ platform, title, date, file, url }`. `file` is a PDF and the card opens it in a new tab. `date` is `'YYYY-MM'` or `'YYYY'`, optional. Sorted newest first. Items from the last 120 days get a "New" tag. Optional `url` adds a Verify button |
 | `moments[]` | `{ title, caption, date, file }` |
 | `awards[]` | `{ text, when }` |

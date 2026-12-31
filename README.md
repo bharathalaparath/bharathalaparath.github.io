@@ -15,6 +15,7 @@ YOUR-USERNAME.github.io/
 │   └── Bharath_Iyer_Resume.pdf
 └── images/
     ├── profile.jpg
+    ├── badges/         Badge images that are not from Credly (for example ISTQB)
     ├── certificates/   Certificate PDFs (one flat folder)
     ├── projects/       Project screenshots
     └── moments/        Award and community photos
@@ -39,6 +40,7 @@ New certification:
 2. Copy a line in the `certs` list in `content.js`, paste it below, and change the platform, title, date and file name.
    The date can be `'2026-05'` or just `'2026'`. On the site, clicking the card opens the PDF in a new tab.
 
+New badge (not Anthropic): put the image in `images/badges/`, then copy the block in `otherBadges` in `content.js` and change the text.
 New project: copy a block in the `projects` list and change the text.
 New skill: add it to a list in `skills`.
 Always update `updated:` at the top of `content.js`.
