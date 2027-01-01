@@ -54,12 +54,13 @@ var SITE = {
         'Page Object Model keeps the locators and actions for each screen in one place.',
         'Cucumber feature files describe each test in plain language.',
         'TestNG runs and groups the tests, and Maven manages builds and dependencies.',
-        'Reusable Java utilities keep individual tests short.'
+        'Reusable Java utilities keep individual tests short.',
+        'CI/CD pipelines in GitHub Actions and Jenkins run the smoke tests and then the regression tests on every push and pull request merge to main. If a test fails, the push or merge fails too.'
       ],
       outcome: '',
-      tech: ['Selenium WebDriver', 'Java', 'TestNG', 'Maven', 'Cucumber', 'Page Object Model'],
+      tech: ['Selenium WebDriver', 'Java', 'TestNG', 'Maven', 'Cucumber', 'Page Object Model', 'CI/CD', 'GitHub Actions', 'Jenkins'],
       links: [
-        { label: 'View on GitHub', url: '' }
+        { label: 'View on GitHub', url: 'https://github.com/bharathalaparath/selenium-ci-demo' }
       ]
     },
     {
@@ -77,7 +78,7 @@ var SITE = {
       outcome: '',
       tech: ['Python', 'NLP', 'scikit-learn', 'pandas', 'numpy'],
       links: [
-        { label: 'View on GitHub', url: '' }
+        { label: 'View on GitHub', url: 'https://github.com/bharathalaparath/Fake-News-Detection-using-NLP' }
       ]
     },
     {
@@ -226,6 +227,8 @@ var SITE = {
   /* ---------- Photos from awards and community work ---------- */
   moments: [
     { title: 'Deloitte Impact Day', caption: 'Team Leader, 200+ participants', date: '2024', file: 'images/moments/deloitte-impact-day-2024.jpg' },
+    { title: 'Deloitte Awards', caption: 'Spot Award, 2025', date: '2025', file: 'images/moments/deloitte-spot-award-2025.jpg' },
+    { title: 'Deloitte Awards', caption: 'Applause Award, 2023', date: '2023', file: 'images/moments/deloitte-applause-award-2023.jpg' },
     { title: 'Deloitte Spark Program', caption: 'Deloitte USI', date: '2022', file: 'images/moments/deloitte-spark-program-2022.jpg' },
     { title: 'Rotaract 3142', caption: 'District induction', date: '2025', file: 'images/moments/rc-district-induction-2025.jpg' },
     { title: 'Rotaract 3142', caption: 'Community service', date: '2025', file: 'images/moments/rc-community-service-2025.jpg' },
