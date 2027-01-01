@@ -10,7 +10,7 @@
 <!-- Link preview when shared (LinkedIn, WhatsApp, Slack) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bharath Iyer | Quality &amp; Integration Lead">
-<meta property="og:description" content="I make high-stakes SAP releases safe to ship. Test automation, integration quality, and AI-enabled delivery.">
+<meta property="og:description" content="I make high-stakes product releases safe to ship. Test automation, integration quality, and AI-enabled delivery.">
 <!-- EDIT (optional): after publishing, add your photo for link previews. Use your full address:
 <meta property="og:image" content="https://bharathalaparath.github.io/images/profile.jpg"> -->
 <meta name="twitter:card" content="summary">
@@ -189,10 +189,10 @@
   /* Photo tile */
   .t-photo {
     position: relative; overflow: hidden; padding: 0; background: var(--tint);
-    aspect-ratio: 4 / 4.2; min-height: 18rem;
+    aspect-ratio: 2 / 3; max-width: 26rem; width: 100%; margin: 0 auto; /* tall portrait on phones, so head and feet are not cut */
   }
-  @media (min-width: 62rem) { .t-photo { aspect-ratio: auto; min-height: 28rem; } }
-  .t-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  @media (min-width: 62rem) { .t-photo { aspect-ratio: auto; min-height: 28rem; max-width: none; margin: 0; } }
+  .t-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; opacity: 0; }
   .t-photo[data-ok] img { opacity: 1; }
   .t-photo[data-ok] .photo-fallback { display: none; }
   .photo-fallback {
@@ -340,7 +340,20 @@
   .note { color: var(--muted); font-size: 0.98rem; margin: 1rem 0 0; }
 
   /* Galleries (certificates and moments) */
-  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; }
+  .shots {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin;
+    padding: 0.5rem 0.25rem 1rem; margin: -0.5rem -0.25rem 0; overscroll-behavior-x: contain; scroll-padding-inline: 0.25rem;
+  }
+  .shots > .shot { flex: 0 0 min(15rem, 72%); scroll-snap-align: start; }
+  .scroll-nav { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; margin: -0.5rem 0 0.75rem; }
+  .scroll-hint { margin-right: auto; color: var(--muted); font-size: 0.95rem; }
+  .scroll-btn {
+    font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; width: 2.6rem; height: 2.6rem;
+    border-radius: 50%; border: 2px solid var(--btn-bg); background: transparent; color: var(--ink);
+  }
+  .scroll-btn:hover:not(:disabled) { background: var(--btn-bg); color: var(--btn-fg); }
+  .scroll-btn:disabled { opacity: 0.35; cursor: default; }
+  .scroll-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .shot {
     display: flex; flex-direction: column; text-align: left; padding: 0; cursor: pointer; font: inherit; color: var(--ink);
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden;
@@ -463,7 +476,7 @@
 
       <div class="t-intro">
         <h1>Bharath Iyer</h1>
-        <p class="tagline">I make high-stakes SAP releases safe to ship.</p>
+        <p class="tagline">I make high-stakes product releases safe to ship.</p>
         <p class="role-sub">Quality &amp; Integration Lead at Deloitte USI, Mumbai. Four years of ERP integration testing, automation, and AI-enabled delivery, with an MBA in AI and Machine Learning.</p>
         <div class="links">
           <!-- Links come from content.js. A button with no link is hidden automatically. -->
@@ -475,7 +488,7 @@
 
       <div class="tile t-photo" id="photoTile">
         <span class="photo-fallback" aria-hidden="true">BI</span>
-        <img id="photoImg" alt="Portrait of Bharath Iyer" width="800" height="840" decoding="async">
+        <img id="photoImg" alt="Portrait of Bharath Iyer" width="566" height="947" decoding="async">
         <span class="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Open to senior roles</span></span>
       </div>
 
@@ -487,7 +500,7 @@
         <ul class="checks" id="checks">
           <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>Manual testing effort cut by 70%<span class="state">Passed</span></li>
           <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>Regression cycle time cut by 50%<span class="state">Passed</span></li>
-          <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>SAP ERP releases signed off<span class="state">Passed</span></li>
+          <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>Product releases signed off<span class="state">Passed</span></li>
           <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>Cross-team defects traced to root cause<span class="state">Passed</span></li>
           <li data-state="pass"><span class="mark" aria-hidden="true">&#10003;</span>ISTQB and Claude certified<span class="state">Passed</span></li>
         </ul>
@@ -626,10 +639,12 @@
         <div>
           <h3>Leadership</h3>
           <ul class="rows">
-            <li><span>Team Leader, Deloitte Impact Day<br><span class="sub">Coordinated 200+ participants</span></span></li>
+            <li><span>Team Leader, Deloitte Impact Day<br><span class="sub">Organized &amp; Coordinated 200+ participants for CSR initiative</span></span></li>
             <li><span>Social Media Director, Rotaract District 3142</span><span class="when">2025 to 2026</span></li>
             <li><span>Board of Director, Rotaract Club of New Bombay Seaside</span><span class="when">2024 to 2025</span></li>
-            <li><span>Director, Graphic Design, Rotaract District 3142</span><span class="when">2022 to 2023</span></li>
+            <li><span>Graphic Design Director, Rotaract District 3142</span><span class="when">2022 to 2023</span></li>
+            <li><span>Training, Revival &amp; Sustenance Chair, Rotaract Club of NRI Complex</span><span class="when">2022 to 2023</span></li>
+            <li><span>Digital Communications Chair, Director &amp; Member, Rotaract Club of SIES Nerul College</span><span class="when">2019 to 2022</span></li>
           </ul>
         </div>
       </div>
@@ -1151,17 +1166,50 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     });
 
+    // Horizontal rows: arrow buttons above the row, plus swipe or scroll. Arrows grey out at each end.
+    function makeScroller(box, label) {
+      var bar = h('div', 'scroll-nav');
+      var hint = h('span', 'scroll-hint');
+      var prev = h('button', 'scroll-btn', '\u2039');
+      var next = h('button', 'scroll-btn', '\u203A');
+      prev.type = next.type = 'button';
+      prev.setAttribute('aria-label', 'Scroll ' + label + ' left');
+      next.setAttribute('aria-label', 'Scroll ' + label + ' right');
+      bar.appendChild(hint); bar.appendChild(prev); bar.appendChild(next);
+      box.parentNode.insertBefore(bar, box);
+      function refresh() {
+        var cards = $$('.shot', box).filter(function (c) { return !c.hidden; });
+        var max = box.scrollWidth - box.clientWidth;
+        bar.hidden = max <= 2;
+        prev.disabled = box.scrollLeft <= 2;
+        next.disabled = box.scrollLeft >= max - 2;
+        hint.textContent = cards.length + ' ' + label;
+      }
+      function go(dir) {
+        box.scrollBy({ left: dir * Math.max(box.clientWidth * 0.8, 200), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      prev.addEventListener('click', function () { go(-1); });
+      next.addEventListener('click', function () { go(1); });
+      box.addEventListener('scroll', refresh, { passive: true });
+      window.addEventListener('resize', refresh);
+      window.addEventListener('load', refresh);
+      refresh();
+      return function () { refresh(); };
+    }
+
     // Certificates: newest first, with a filter by platform
     var certs = (SITE.certs || []).slice().sort(byDateDesc);
     var certBox = $('#certShots'), chipBox = $('#certChips');
     if (!certs.length) { certBox.parentNode.hidden = true; }
     certs.forEach(function (c) { certBox.appendChild(makeShot(c, true)); });
+    var certScroll = makeScroller(certBox, 'certificates');
     var platforms = [];
     certs.forEach(function (c) { if (c.platform && platforms.indexOf(c.platform) < 0) platforms.push(c.platform); });
     if (platforms.length > 1) {
       var names = [{ label: 'All', value: 'all' }].concat(platforms.map(function (p) { return { label: p, value: p }; }));
       makeChips(chipBox, names, function (v) {
         $$('.shot', certBox).forEach(function (s) { s.hidden = !(v === 'all' || s.getAttribute('data-platform') === v); });
+        certBox.scrollLeft = 0; certScroll();
       });
     } else { chipBox.hidden = true; }
 
@@ -1170,6 +1218,7 @@
     var momBox = $('#momentShots');
     if (!moments.length) { $('#momentsBlock').hidden = true; }
     moments.forEach(function (m) { momBox.appendChild(makeShot(m, false)); });
+    makeScroller(momBox, 'moments');
   })();
 
   /* ---------- Awards ---------- */

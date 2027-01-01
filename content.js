@@ -211,7 +211,14 @@ var SITE = {
     { platform: 'Udemy', title: 'Agentic AI for Beginners', date: '2025', file: 'images/certificates/udemy-agentic-ai-for-beginners.pdf', url: '' },
     { platform: 'Udemy', title: 'Retrieval-Augmented Generation (RAG)', date: '2025', file: 'images/certificates/udemy-retrieval-augmented-generation-rag.pdf', url: '' },
     { platform: 'Udemy', title: 'SAP for Beginners', date: '2024', file: 'images/certificates/udemy-sap-for-beginners.pdf', url: '' },
-    { platform: 'Udemy', title: 'ITIL 4', date: '2023', file: 'images/certificates/udemy-itil-4.pdf', url: '' },
+    { platform: 'Udemy', title: 'ITIL 4', date: '2022', file: 'images/certificates/udemy-itil-4.pdf', url: '' },
+    { platform: 'Udemy', title: 'Data Analytics and Big Data', date: '2022', file: 'images/certificates/udemy-data-analytics-and-big-data-2022.pdf', url: '' },
+    { platform: 'Udemy', title: 'Distributed Systems and Cloud Computing', date: '2022', file: 'images/certificates/udemy-distributed-systems-and-cloud-computing-2022.pdf', url: '' },
+    { platform: 'Udemy', title: 'Distributed Systems (Java)', date: '2022', file: 'images/certificates/udemy-distributed-systems-java-2022.pdf', url: '' },
+    { platform: 'Udemy', title: 'JavaScript for Beginners', date: '2022', file: 'images/certificates/udemy-javascript-for-beginners-2022.pdf', url: '' },
+    { platform: 'Udemy', title: 'Website Building', date: '2022', file: 'images/certificates/udemy-website-building-2022.pdf', url: '' },
+    { platform: 'Udemy', title: 'Intro to Cloud Computing', date: '2022', file: 'images/certificates/udemy-intro-to-cloud-computing.pdf', url: '' },
+    { platform: 'Udemy', title: 'Java Servlets for Beginners', date: '2022', file: 'images/certificates/udemy-java-servlets-for-beginners.pdf', url: '' },
     { platform: 'Udemy', title: 'UX and Design Thinking', date: '2023', file: 'images/certificates/udemy-ux-design-thinking.pdf', url: '' }
   ],
 
