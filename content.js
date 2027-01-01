@@ -218,10 +218,14 @@ var SITE = {
 
   /* ---------- Photos from awards and community work ---------- */
   moments: [
-    { title: 'Deloitte Impact Day', caption: 'Team Leader, 200+ participants', date: '', file: 'images/moments/deloitte-impact-day.jpg' },
-    { title: 'Spot Award, 2025', caption: 'Deloitte USI', date: '', file: 'images/moments/deloitte-spot-award-2025.jpg' },
-    { title: 'Applause Award, 2023', caption: 'Deloitte USI', date: '', file: 'images/moments/deloitte-applause-award-2023.jpg' },
-    { title: 'Best District Council Team', caption: 'Rotaract District 3142, 2025 to 2026', date: '', file: 'images/moments/rotaract-best-district-council.jpg' }
+    { title: 'Deloitte Impact Day', caption: 'Team Leader, 200+ participants', date: '2024', file: 'images/moments/deloitte-impact-day-2024.jpg' },
+    { title: 'Deloitte Spark Program', caption: 'Deloitte USI', date: '2022', file: 'images/moments/deloitte-spark-program-2022.jpg' },
+    { title: 'Rotaract 3142', caption: 'District induction', date: '2025', file: 'images/moments/rc-district-induction-2025.jpg' },
+    { title: 'Rotaract 3142', caption: 'Community service', date: '2025', file: 'images/moments/rc-community-service-2025.jpg' },
+    { title: 'Rotaract 3142', caption: 'Rotaract Awards 2025', date: '2025', file: 'images/moments/rc-director-nomination-2024-25.jpg' },
+    { title: 'Rotaract 3142', caption: 'Cleanup drive', date: '2022', file: 'images/moments/rc-cleanup-drive-2022.jpg' },
+    { title: 'Taekwondo camp', caption: 'I practise taekwondo', date: '2024', file: 'images/moments/taekwondo-camp-2024-1.jpg' },
+    { title: 'Taekwondo camp', caption: 'I practise taekwondo', date: '2024', file: 'images/moments/tkd-camp-2024-2.jpg' }
   ],
 
 
