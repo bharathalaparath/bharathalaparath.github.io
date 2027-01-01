@@ -1,12 +1,12 @@
 # Bharath Iyer, portfolio
 
 Personal portfolio site, hosted free on GitHub Pages.
-Live site: https://YOUR-USERNAME.github.io
+Live site: https://bharathalaparath.github.io
 
 ## Folder map
 
 ```
-YOUR-USERNAME.github.io/
+bharathalaparath.github.io/
 ├── index.html        Layout and code. Rarely needs editing.
 ├── content.js        ALL changing content. Edit this file to update the site.
 ├── README.md         This guide.

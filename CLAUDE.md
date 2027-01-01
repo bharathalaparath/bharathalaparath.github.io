@@ -4,7 +4,7 @@ Context for Claude Code. Read this first, then look at the files it points to.
 
 ## What this project is
 
-A personal portfolio site for Bharath Iyer, Quality & Integration Lead (SAP ERP integration testing, test automation, AI-enabled delivery) at Deloitte USI, Mumbai. It is shared with a professional network (recruiters, hiring managers, colleagues) and hosted free on GitHub Pages at `https://YOUR-USERNAME.github.io`.
+A personal portfolio site for Bharath Iyer, Quality & Integration Lead (SAP ERP integration testing, test automation, AI-enabled delivery) at Deloitte USI, Mumbai. It is shared with a professional network (recruiters, hiring managers, colleagues) and hosted free on GitHub Pages at `https://bharathalaparath.github.io`.
 
 Goals, in order: look credible and current, be easy to update by someone who is not a front-end developer, stay free to host.
 
@@ -100,7 +100,7 @@ Optional automated check: Playwright (Python) with a page-error listener and a `
 
 ## Decisions already made (do not reopen without asking)
 
-- Hosting: GitHub Pages user site (`YOUR-USERNAME.github.io`), free, public repo.
+- Hosting: GitHub Pages user site (`bharathalaparath.github.io`), free, public repo.
 - No framework or build step. One content file the owner edits on github.com.
 - Demo projects live in separate repos (`selenium-java-automation-framework`, `fake-news-detection-nlp`) and are linked from the Projects section. Freelance work is described on the site only.
 - Claude badges come from Credly (hotlinked images). The owner's Credly profile: `https://www.credly.com/users/bharath-iyer.71b7f6d3/badges/credly`.
@@ -115,7 +115,6 @@ Optional automated check: Playwright (Python) with a page-error listener and a `
 - [ ] Add an ISTQB verification link if one exists.
 - [ ] After deploying, add the `og:image` meta tag (needs the full `https://...` address).
 - [ ] Create `resume/Bharath_Iyer_Resume.pdf` (public version, no phone number).
-- [ ] Replace `YOUR-USERNAME` in README.md and this file once the GitHub username is chosen.
 
 ## Working with the owner
 
