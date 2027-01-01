@@ -237,6 +237,7 @@ var SITE = {
     { title: 'Rotaract District 3142', caption: 'Cleanup drive', date: '2022', file: 'images/moments/rc-cleanup-drive-2022.jpg' },
     { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc.jpg' },
     { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc-2.jpg' },
+    { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc-3.jpg' },
     { title: 'Rotaract District 3142', caption: 'Buddy Council Member', date: '2023', file: 'images/moments/rc-smcnm-bcm.jpg' }
   ],
 
