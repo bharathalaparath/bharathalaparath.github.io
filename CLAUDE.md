@@ -30,6 +30,7 @@ images/
   profile.jpg
   badges/         badge images that are not hotlinked (ISTQB)
   certificates/   certificate PDFs, one flat folder, `platform-course-name.pdf`
+  hobbies/        hobby photos
   projects/       project screenshots
   moments/        award and community photos
 ```
@@ -51,6 +52,7 @@ images/
 | `otherBadges[]` | Same shape as `claudeBadges[]` plus `issuer`. `image` is a local file in `images/badges/`. Empty `url` means no verify button (no Credly fallback). Empty `skills` hides that block. Shown after the Claude badges in the same grid; only Claude badges feed the hero tile |
 | `certs[]` | `{ platform, title, date, file, url }`. `file` is a PDF and the card opens it in a new tab. `date` is `'YYYY-MM'` or `'YYYY'`, optional. Sorted newest first. Items from the last 120 days get a "New" tag. Optional `url` adds a Verify button |
 | `moments[]` | `{ title, caption, date, file }` |
+| `hobbies[]` | `{ title, caption, file }`. Shown in written order under Moments. Empty `file` gives a text-only card |
 | `awards[]` | `{ text, when }` |
 
 ### Still hard-coded in index.html
@@ -67,6 +69,7 @@ Hero text, the "My test suite" card (5 checks), the Work accordion (7 items), Ed
 - Radii: tiles 24px, cards 16 to 20px, buttons 12px, chips pill.
 - Components already built and reusable: `makeChips()` filter chips, `makeShot()` gallery cards, three `<dialog>` elements (`#badgeDialog`, `#projectDialog`, `#lightbox`), reading-progress bar, nav highlight via IntersectionObserver.
 - Global rule `[hidden] { display: none !important; }` exists so hidden buttons stay hidden. Keep it.
+- Skills use tabs (one area at a time). Sideways rows: projects, badges, certificates, moments and hobbies all use `makeScroller()` (arrow buttons plus swipe; the arrow bar hides itself when everything fits). After hiding or showing cards, call the function it returns.
 - Motion: small, user-triggered hover lifts only. No scroll-triggered reveal animations, parallax, or autoplay media.
 
 ## Writing and content rules
@@ -107,14 +110,22 @@ Optional automated check: Playwright (Python) with a page-error listener and a `
 
 ## Open items (check with the owner)
 
-- [ ] Set `links.linkedin` and `links.github` (buttons stay hidden until set).
-- [ ] Replace each Claude badge `url` with its own Credly "Share > Link" URL.
-- [ ] Project descriptions in `content.js` are drafts written from titles. Confirm with the owner, then add `outcome` lines and GitHub links.
-- [ ] Add the portrait, certificate images, project screenshots, and moments photos.
-- [ ] Add more LinkedIn Learning courses (only "Agile Foundations" is listed) and verification URLs for Udemy and LinkedIn Learning.
-- [ ] Add an ISTQB verification link if one exists.
-- [ ] After deploying, add the `og:image` meta tag (needs the full `https://...` address).
-- [ ] Create `resume/Bharath_Iyer_Resume.pdf` (public version, no phone number).
+Done so far: LinkedIn and GitHub links, ISTQB profile link, certificates as PDFs, profile photo, moments photos, hobbies block, GitHub links for two demo projects, live on GitHub Pages.
+
+To do (owner will work on these after the current update):
+- [ ] Deloitte Impact Day (2025, Team Coordinator): add the photo. The moments entry is a text placeholder (`file: ''`).
+- [ ] Hobbies: add photos and captions for Travel, Trekking, Music, Food, Photography, Sports, Graphic design, Video editing (text placeholders now). Taekwondo has 2 photos.
+- [ ] Moments dates: "RC SIES" (2 photos) and "Buddy Council Member" have no `date`, so they sort last. Add the year.
+- [ ] Turn on `og:image` in `index.html` (currently commented out). Best with a 1200x630 image; the portrait is tall and gets cropped in link previews.
+- [ ] Replace each Claude badge `url` with its own Credly "Share > Link" URL (all four fall back to the general Credly profile).
+- [ ] Projects: confirm the draft descriptions, add `outcome` lines, `period`, and screenshots. The freelance card is generic.
+- [ ] Add `sameAs` (LinkedIn, GitHub) to the JSON-LD block.
+- [ ] Give moment and hobby photos more specific alt text (duplicate titles read the same to screen readers).
+- [ ] Skills: consider ordering or a "strongest in" line.
+- [ ] Work: add earlier roles or internships if any. Consider 2 or 3 short recommendations.
+- [ ] Trim images still over about 300 KB (for example `deloitte-impact-day-2024.jpg`).
+- [ ] Add more certificate verification URLs (Udemy, LinkedIn Learning) where they exist.
+- [ ] Decide wording: the page description and Work section still mention SAP; tagline says "product releases".
 
 ## Working with the owner
 

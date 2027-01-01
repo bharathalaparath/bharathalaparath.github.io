@@ -282,11 +282,10 @@
     background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 1rem;
   }
   .chip:hover { border-color: var(--accent); }
-  .chip[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+  .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
 
   /* Projects */
-  .projects { display: grid; gap: 1rem; }
-  @media (min-width: 46rem) { .projects { grid-template-columns: 1fr 1fr; } }
+  .projects > .project { flex: 0 0 min(31rem, 86%); }
   .project {
     display: flex; flex-direction: column; text-align: left; padding: 0; cursor: pointer; font: inherit; color: var(--ink);
     background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
@@ -316,16 +315,13 @@
   .p-more { margin-top: auto; padding-top: 0.4rem; font-weight: 600; color: var(--accent); }
 
   /* Skills */
-  .skills { display: grid; gap: 1rem; }
-  @media (min-width: 46rem) { .skills { grid-template-columns: 1fr 1fr; } }
   .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem; }
   .group-name { font-family: var(--head); font-weight: 700; font-size: 1.1rem; margin: 0 0 0.8rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
   .tags li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.12rem 0.65rem; font-size: 0.98rem; }
 
   /* Claude badges */
-  .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  @media (min-width: 46rem) { .badge-grid { grid-template-columns: repeat(4, 1fr); } }
+  .badge-grid > .badge { flex: 0 0 min(12rem, 62%); }
   .badge {
     display: flex; flex-direction: column; gap: 0.75rem; text-align: center; text-decoration: none; color: var(--ink);
     background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1rem;
@@ -340,11 +336,13 @@
   .note { color: var(--muted); font-size: 0.98rem; margin: 1rem 0 0; }
 
   /* Galleries (certificates and moments) */
-  .shots {
+  /* Rows that scroll sideways (projects, skills, badges, certificates, moments, hobbies) */
+  .shots, .projects, .badge-grid {
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin;
     padding: 0.5rem 0.25rem 1rem; margin: -0.5rem -0.25rem 0; overscroll-behavior-x: contain; scroll-padding-inline: 0.25rem;
   }
-  .shots > .shot { flex: 0 0 min(15rem, 72%); scroll-snap-align: start; }
+  .shots > .shot { flex: 0 0 min(15rem, 72%); }
+  .shots > *, .projects > *, .badge-grid > * { scroll-snap-align: start; }
   .scroll-nav { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; margin: -0.5rem 0 0.75rem; }
   .scroll-hint { margin-right: auto; color: var(--muted); font-size: 0.95rem; }
   .scroll-btn {
@@ -379,8 +377,8 @@
   .shot[data-pdf] .shot-media { aspect-ratio: 16 / 9; }
   .shot-title { font-weight: 600; line-height: 1.3; }
   .shot-cap { color: var(--muted); font-size: 0.95rem; }
-  .moments .shot-media { aspect-ratio: 3 / 2; }
-  .moments .shot-media img { object-fit: cover; }
+  .moments .shot-media, .hobbies .shot-media { aspect-ratio: 3 / 2; }
+  .moments .shot-media img, .hobbies .shot-media img { object-fit: cover; }
   .new {
     display: inline-block; margin-left: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
     background: var(--pass); color: var(--on-pass); border-radius: 999px; padding: 0.05rem 0.5rem; vertical-align: 0.1em;
@@ -513,7 +511,7 @@
       </div>
 
       <div class="tile t-badges">
-        <h2>Claude certified</h2>
+        <h2>Certified</h2>
         <p class="sub" style="margin:0;" id="badgeCount"></p>
         <div class="mini-badges" id="miniBadges"></div>
       </div>
@@ -580,8 +578,8 @@
   <section id="skills">
     <div class="wrap">
       <h2>Skills</h2>
-      <p class="lead">Pick an area to focus on.</p>
-      <div class="chips" id="chips" role="group" aria-label="Filter skills"></div>
+      <p class="lead">Pick an area to see its skills.</p>
+      <div class="chips" id="chips" role="tablist" aria-label="Skill areas"></div>
       <div class="skills" id="skillGroups"></div>
     </div>
   </section>
@@ -624,11 +622,16 @@
   <section id="beyond">
     <div class="wrap">
       <h2>Beyond work</h2>
-      <p class="lead">Recognition from my team, and seven years of leading in Rotaract (2019 to 2026) across club, board, and district council roles.</p>
+      <p class="lead">Recognition from my team, seven years of leading in Rotaract (2019 to 2026) across club, board, and district council roles, and what I enjoy outside work.</p>
 
       <div class="block" id="momentsBlock">
         <h3>Moments</h3>
         <div class="shots moments" id="momentShots"></div>
+      </div>
+
+      <div class="block" id="hobbiesBlock">
+        <h3>Hobbies and interests</h3>
+        <div class="shots hobbies" id="hobbyShots"></div>
       </div>
 
       <div class="block cols">
@@ -899,13 +902,73 @@
     });
   }
 
+  /* ---------- Rows that scroll sideways ----------
+     Arrow buttons above the row, plus swipe or scroll. Arrows grey out at each end.
+     Call the returned function after showing or hiding cards (it also returns the row to the start). */
+  function makeScroller(box, label) {
+    var bar = h('div', 'scroll-nav');
+    var hint = h('span', 'scroll-hint');
+    var prev = h('button', 'scroll-btn', '\u2039');
+    var next = h('button', 'scroll-btn', '\u203A');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Scroll ' + label + ' left');
+    next.setAttribute('aria-label', 'Scroll ' + label + ' right');
+    bar.appendChild(hint); bar.appendChild(prev); bar.appendChild(next);
+    box.parentNode.insertBefore(bar, box);
+    function refresh() {
+      var shown = Array.prototype.filter.call(box.children, function (c) { return !c.hidden; }).length;
+      var max = box.scrollWidth - box.clientWidth;
+      bar.hidden = max <= 2;
+      prev.disabled = box.scrollLeft <= 2;
+      next.disabled = box.scrollLeft >= max - 2;
+      hint.textContent = shown + ' ' + label;
+    }
+    function go(dir) {
+      box.scrollBy({ left: dir * Math.max(box.clientWidth * 0.8, 200), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    box.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', refresh);
+    refresh();
+    return function () { box.scrollLeft = 0; refresh(); };
+  }
+
   /* ---------- Skills ---------- */
   (function () {
     var list = SITE.skills || [];
     if (!list.length) { $('#skills').hidden = true; return; }
-    var box = $('#skillGroups');
-    list.forEach(function (g) {
+    var box = $('#skillGroups'), tabBox = $('#chips');
+    var tabs = [];
+    // Tabs: one skill area is shown at a time, the first one to begin with
+    function pick(i, focus) {
+      tabs.forEach(function (t, n) {
+        var on = n === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      $$('.skill-group', box).forEach(function (t, n) { t.hidden = n !== i; });
+      if (focus) tabs[i].focus();
+    }
+    list.forEach(function (g, i) {
+      var tab = h('button', 'chip', g.label);
+      tab.type = 'button';
+      tab.id = 'skillTab-' + g.id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'skillPanel-' + g.id);
+      tab.addEventListener('click', function () { pick(i, false); });
+      tab.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowRight' ? (i + 1) % list.length : e.key === 'ArrowLeft' ? (i - 1 + list.length) % list.length : -1;
+        if (to >= 0) { e.preventDefault(); pick(to, true); }
+      });
+      tabs.push(tab);
+      tabBox.appendChild(tab);
+
       var tile = h('div', 'skill-group');
+      tile.id = 'skillPanel-' + g.id;
+      tile.setAttribute('role', 'tabpanel');
+      tile.setAttribute('aria-labelledby', tab.id);
       tile.setAttribute('data-cat', g.id);
       tile.appendChild(h('p', 'group-name', g.title));
       var ul = h('ul', 'tags');
@@ -913,10 +976,7 @@
       tile.appendChild(ul);
       box.appendChild(tile);
     });
-    var names = [{ label: 'All', value: 'all' }].concat(list.map(function (g) { return { label: g.label, value: g.id }; }));
-    makeChips($('#chips'), names, function (cat) {
-      $$('.skill-group', box).forEach(function (t) { t.hidden = !(cat === 'all' || t.getAttribute('data-cat') === cat); });
-    });
+    pick(0, false);
   })();
 
   /* ---------- Claude badges ---------- */
@@ -926,9 +986,11 @@
     var all = list.map(function (b) { b.issuer = b.issuer || 'Anthropic'; b._claude = true; return b; })
                   .concat(SITE.otherBadges || []);
     var box = $('#badges'), mini = $('#miniBadges'), dlg = $('#badgeDialog');
-    if (!list.length) $('.t-badges').hidden = true;
+    if (!all.length) $('.t-badges').hidden = true;
     if (!all.length) { $('#badges').parentNode.hidden = true; return; }
-    $('#badgeCount').textContent = list.length + (list.length === 1 ? ' credential' : ' credentials') + ' from Anthropic.';
+    var issuers = [];
+    all.forEach(function (b) { if (issuers.indexOf(b.issuer || 'Anthropic') < 0) issuers.push(b.issuer || 'Anthropic'); });
+    $('#badgeCount').textContent = all.length + (all.length === 1 ? ' credential' : ' credentials') + ' from ' + issuers.join(' and ') + '.';
 
     all.forEach(function (b) {
       // Claude badges fall back to the Credly profile. Other badges have no fallback, so no verify button.
@@ -968,7 +1030,7 @@
       box.appendChild(a);
     });
 
-    list.slice(0, 4).forEach(function (b) {
+    all.forEach(function (b) {
       var a = h('a');
       a.href = '#credentials';
       a.setAttribute('aria-label', 'See ' + b.title);
@@ -978,6 +1040,7 @@
       mini.appendChild(a);
     });
 
+    makeScroller(box, 'badges');
     $('#dClose').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   })();
@@ -1072,12 +1135,14 @@
       grid.appendChild(card);
     });
 
+    var projectScroll = makeScroller(grid, 'projects');
     var types = [];
     list.forEach(function (p) { if (p.type && types.indexOf(p.type) < 0) types.push(p.type); });
     if (types.length > 1) {
       var names = [{ label: 'All', value: 'all' }].concat(types.map(function (t) { return { label: t + 's', value: t }; }));
       makeChips($('#projectChips'), names, function (v) {
         $$('.project', grid).forEach(function (c) { c.hidden = !(v === 'all' || c.getAttribute('data-type') === v); });
+        projectScroll();
       });
     } else { $('#projectChips').hidden = true; }
 
@@ -1166,37 +1231,6 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     });
 
-    // Horizontal rows: arrow buttons above the row, plus swipe or scroll. Arrows grey out at each end.
-    function makeScroller(box, label) {
-      var bar = h('div', 'scroll-nav');
-      var hint = h('span', 'scroll-hint');
-      var prev = h('button', 'scroll-btn', '\u2039');
-      var next = h('button', 'scroll-btn', '\u203A');
-      prev.type = next.type = 'button';
-      prev.setAttribute('aria-label', 'Scroll ' + label + ' left');
-      next.setAttribute('aria-label', 'Scroll ' + label + ' right');
-      bar.appendChild(hint); bar.appendChild(prev); bar.appendChild(next);
-      box.parentNode.insertBefore(bar, box);
-      function refresh() {
-        var cards = $$('.shot', box).filter(function (c) { return !c.hidden; });
-        var max = box.scrollWidth - box.clientWidth;
-        bar.hidden = max <= 2;
-        prev.disabled = box.scrollLeft <= 2;
-        next.disabled = box.scrollLeft >= max - 2;
-        hint.textContent = cards.length + ' ' + label;
-      }
-      function go(dir) {
-        box.scrollBy({ left: dir * Math.max(box.clientWidth * 0.8, 200), behavior: reduce ? 'auto' : 'smooth' });
-      }
-      prev.addEventListener('click', function () { go(-1); });
-      next.addEventListener('click', function () { go(1); });
-      box.addEventListener('scroll', refresh, { passive: true });
-      window.addEventListener('resize', refresh);
-      window.addEventListener('load', refresh);
-      refresh();
-      return function () { refresh(); };
-    }
-
     // Certificates: newest first, with a filter by platform
     var certs = (SITE.certs || []).slice().sort(byDateDesc);
     var certBox = $('#certShots'), chipBox = $('#certChips');
@@ -1209,7 +1243,7 @@
       var names = [{ label: 'All', value: 'all' }].concat(platforms.map(function (p) { return { label: p, value: p }; }));
       makeChips(chipBox, names, function (v) {
         $$('.shot', certBox).forEach(function (s) { s.hidden = !(v === 'all' || s.getAttribute('data-platform') === v); });
-        certBox.scrollLeft = 0; certScroll();
+        certScroll();
       });
     } else { chipBox.hidden = true; }
 
@@ -1219,6 +1253,13 @@
     if (!moments.length) { $('#momentsBlock').hidden = true; }
     moments.forEach(function (m) { momBox.appendChild(makeShot(m, false)); });
     makeScroller(momBox, 'moments');
+
+    // Hobbies: shown in the order written. A hobby without a photo shows as a text card.
+    var hobbies = SITE.hobbies || [];
+    var hobBox = $('#hobbyShots');
+    if (!hobbies.length) { $('#hobbiesBlock').hidden = true; }
+    hobbies.forEach(function (x) { hobBox.appendChild(makeShot(x, false)); });
+    makeScroller(hobBox, 'hobbies');
   })();
 
   /* ---------- Awards ---------- */

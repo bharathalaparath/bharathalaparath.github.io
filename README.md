@@ -17,6 +17,7 @@ bharathalaparath.github.io/
     ├── profile.jpg
     ├── badges/         Badge images that are not from Credly (for example ISTQB)
     ├── certificates/   Certificate PDFs (one flat folder)
+    ├── hobbies/        Hobby photos (for example taekwondo)
     ├── projects/       Project screenshots
     └── moments/        Award and community photos
 ```
@@ -41,6 +42,7 @@ New certification:
    The date can be `'2026-05'` or just `'2026'`. On the site, clicking the card opens the PDF in a new tab.
 
 New badge (not Anthropic): put the image in `images/badges/`, then copy the block in `otherBadges` in `content.js` and change the text.
+New hobby: copy a line in the `hobbies` list in `content.js`. Add a photo in `images/hobbies/` and set `file` and `caption`, or leave `file` empty for a text card.
 New project: copy a block in the `projects` list and change the text.
 New skill: add it to a list in `skills`.
 Always update `updated:` at the top of `content.js`.

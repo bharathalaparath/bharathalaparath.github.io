@@ -19,7 +19,7 @@
 var SITE = {
 
   /* ---------- Month you last updated the site (shown in the footer) ---------- */
-  updated: '2026-12',
+  updated: '2027-01',
 
   /* ---------- Links. Leave a link empty ('') and its button is hidden. ---------- */
   links: {
@@ -227,16 +227,39 @@ var SITE = {
   /* ---------- Photos from awards and community work ---------- */
   moments: [
     { title: 'Deloitte Impact Day', caption: 'Team Leader, 200+ participants', date: '2024', file: 'images/moments/deloitte-impact-day-2024.jpg' },
+    { title: 'Deloitte Impact Day', caption: 'Team Coordinator, 200+ participants', date: '2025', file: '' },
     { title: 'Deloitte Awards', caption: 'Spot Award, 2025', date: '2025', file: 'images/moments/deloitte-spot-award-2025.jpg' },
     { title: 'Deloitte Awards', caption: 'Applause Award, 2023', date: '2023', file: 'images/moments/deloitte-applause-award-2023.jpg' },
-    { title: 'Deloitte Spark Program', caption: 'Deloitte USI', date: '2022', file: 'images/moments/deloitte-spark-program-2022.jpg' },
-    { title: 'Rotaract 3142', caption: 'District induction', date: '2025', file: 'images/moments/rc-district-induction-2025.jpg' },
-    { title: 'Rotaract 3142', caption: 'Community service', date: '2025', file: 'images/moments/rc-community-service-2025.jpg' },
-    { title: 'Rotaract 3142', caption: 'Rotaract Awards 2025', date: '2025', file: 'images/moments/rc-director-nomination-2024-25.jpg' },
-    { title: 'Rotaract 3142', caption: 'Cleanup drive', date: '2022', file: 'images/moments/rc-cleanup-drive-2022.jpg' },
-    { title: 'Taekwondo camp', caption: 'I practise taekwondo', date: '2024', file: 'images/moments/taekwondo-camp-2024-1.jpg' },
-    { title: 'Taekwondo camp', caption: 'I practise taekwondo', date: '2024', file: 'images/moments/tkd-camp-2024-2.jpg' }
+    { title: 'Deloitte Induction Program', caption: 'Deloitte USI', date: '2022', file: 'images/moments/deloitte-induction-program-2022.jpg' },
+    { title: 'Rotaract District 3142', caption: 'District induction', date: '2025', file: 'images/moments/rc-district-induction-2025.jpg' },
+    { title: 'Rotaract District 3142', caption: 'Community service initiative', date: '2025', file: 'images/moments/rc-community-service-2025.jpg' },
+    { title: 'Rotaract District 3142', caption: 'Award Ceremony 2025', date: '2025', file: 'images/moments/rc-director-nomination-2024-25.jpg' },
+    { title: 'Rotaract District 3142', caption: 'Cleanup drive', date: '2022', file: 'images/moments/rc-cleanup-drive-2022.jpg' },
+    { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc.jpg' },
+    { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc-2.jpg' },
+    { title: 'Rotaract District 3142', caption: 'Buddy Council Member', date: '2023', file: 'images/moments/rc-smcnm-bcm.jpg' }
   ],
+
+  /* ---------- Hobbies and interests ----------
+     Shown in the order written, in a sideways-scrolling row under "Moments".
+     To add a photo to a hobby: upload it to images/hobbies/ and set "file" and "caption".
+     A hobby with an empty "file" shows as a simple text card, so the list never looks broken.
+     To add a second photo for the same hobby, copy its line and change the file. */
+  hobbies: [
+    { title: 'Taekwondo', caption: 'Taekwondo camp, 2024', file: 'images/hobbies/taekwondo-camp-2024-1.jpg' },
+    { title: 'Taekwondo', caption: 'Taekwondo camp, 2024', file: 'images/hobbies/taekwondo-camp-2024-2.jpg' },
+    { title: 'Taekwondo', caption: 'Taekwondo Seminar, 2020', file: 'images/hobbies/tkd-seminar-2020.jpg' },
+    { title: 'Travel', caption: '', file: '' },
+    { title: 'Reading', caption: '', file: '' },
+    { title: 'Trekking', caption: '', file: '' },
+    { title: 'Music', caption: '', file: '' },
+    { title: 'Food', caption: '', file: '' },
+    { title: 'Photography', caption: '', file: '' },
+    { title: 'Sports', caption: '', file: '' },
+    { title: 'Graphic design', caption: '', file: '' },
+    { title: 'Video editing', caption: '', file: '' }
+  ],
+
 
 
   /* ---------- Awards (newest first) ---------- */
@@ -244,6 +267,9 @@ var SITE = {
     { text: 'Deloitte USI Spot Award, for QA and automation delivery', when: '2025' },
     { text: 'Deloitte USI Applause Award, for QA and automation delivery', when: '2023' },
     { text: 'Rotaract District 3142: Best District Council Team', when: '2025 to 2026' },
+    { text: 'Rotaract District 3142: Daptar Ambassador Citation', when: '2024 to 2025' },
+    { text: 'Rotaract District 3142: Best Editorial Director Nomination', when: '2024 to 2025' },
+    { text: 'Rotaract District 3142: Best Social Media Director Nomination', when: '2024 to 2025' },
     { text: 'Rotaract District 3142: Best Digital Communications Director, Outstanding Ambassadorial Award', when: '2020 to 2021' }
   ]
 };
