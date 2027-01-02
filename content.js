@@ -238,7 +238,13 @@ var SITE = {
     { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc.jpg' },
     { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc-2.jpg' },
     { title: 'RC SIES', caption: 'Event Committee', date: '2020', file: 'images/moments/rc-sies-event-oc-3.jpg' },
-    { title: 'Rotaract District 3142', caption: 'Buddy Council Member', date: '2023', file: 'images/moments/rc-smcnm-bcm.jpg' }
+    { title: 'Rotaract District 3142', caption: 'Buddy Council Member', date: '2023', file: 'images/moments/rc-smcnm-bcm.jpg' },
+    { title: 'Rotaract District 3142', caption: 'District award', date: '2021', file: 'images/moments/rc-district-award-2021.jpg' },
+    { title: 'Rotaract District 3142', caption: 'District induction', date: '2022', file: 'images/moments/rc-district-induction-2022.jpg' },
+    { title: 'RC NRI Complex', caption: 'Club induction', date: '2022', file: 'images/moments/rc-nri-induction-2022.jpg' },
+    { title: 'RC SIES', caption: 'Award', date: '2020', file: 'images/moments/rc-sies-award-2020.jpg' },
+    { title: 'RC SIES', caption: 'Citation', date: '2020', file: 'images/moments/rc-sies-citation-2020.jpg' },
+    { title: 'RC SIES', caption: 'Citation', date: '2020', file: 'images/moments/rc-sies-citation-2.jpeg' }
   ],
 
   /* ---------- Hobbies and interests ----------
@@ -249,13 +255,15 @@ var SITE = {
   hobbies: [
     { title: 'Taekwondo', caption: 'Taekwondo camp, 2024', file: 'images/hobbies/taekwondo-camp-2024-1.jpg' },
     { title: 'Taekwondo', caption: 'Taekwondo camp, 2024', file: 'images/hobbies/taekwondo-camp-2024-2.jpg' },
-    { title: 'Taekwondo', caption: 'Taekwondo Seminar, 2020', file: 'images/hobbies/tkd-seminar-2020.jpg' },
-    { title: 'Travel', caption: '', file: '' },
-    { title: 'Reading', caption: '', file: '' },
-    { title: 'Trekking', caption: '', file: '' },
+    { title: 'Taekwondo', caption: 'Taekwondo seminar, 2020', file: 'images/hobbies/taekwondo-seminar-2020.jpg' },
+    { title: 'Travel', caption: 'Cubbon Park, Bangalore', file: 'images/hobbies/hobbies-travel-cubbon-park-banglore.jpg' },
+    { title: 'Travel', caption: 'Jodhpur', file: 'images/hobbies/hobbies-travel-jodhpur-01.jpg' },
+    { title: 'Trekking', caption: 'Irshalgad, 2020', file: 'images/hobbies/hobbies-trek-irshalgad-2020.jpg' },
+    { title: 'Reading', caption: '', file: 'images/hobbies/hobbies-reading.jpg' },
+    { title: 'Photography', caption: 'Cat', file: 'images/hobbies/hobbies-photography-cat-01.jpg' },
+    { title: 'Photography', caption: 'Cat', file: 'images/hobbies/hobbies-photography-cat-02.jpg' },
     { title: 'Music', caption: '', file: '' },
     { title: 'Food', caption: '', file: '' },
-    { title: 'Photography', caption: '', file: '' },
     { title: 'Sports', caption: '', file: '' },
     { title: 'Graphic design', caption: '', file: '' },
     { title: 'Video editing', caption: '', file: '' }
